@@ -2,10 +2,6 @@ __pycache__/
 *.pyc
 .venv/
 env/
-models/
-plots/
 matches.csv
 deliveries.csv
-real_player_stats.csv
-current_squads.csv
 .DS_Store
