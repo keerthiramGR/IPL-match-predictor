@@ -88,7 +88,6 @@ st.sidebar.markdown("<h2 style='text-align: center; color: #26D0CE;'>IPL PRO HUB
 page = st.sidebar.radio("", ["🤖 Match Predictor (Live Squads)", "🛡️ Current Squads", "📊 Team Dashboards", "⚔️ Head-to-Head", "⭐ Player Statistics", "🏆 IPL Hall of Fame"])
 
 st.sidebar.markdown("---")
-st.sidebar.info("🧠 The Machine Learning models are currently trained on **Simulated Data** for testing. To train on real historical outcomes, place the official IPL `matches.csv` in this directory and run `python train_pipeline.py`!")
 
 # Helper Function for Player Power
 def calculate_squad_power(selected_players, real_stats, deliv):
