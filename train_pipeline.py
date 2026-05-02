@@ -36,8 +36,41 @@ def load_data(matches_path):
             'Punjab Kings', 'Rajasthan Royals', 'Royal Challengers Bengaluru',
             'Sunrisers Hyderabad'
         ]
+        # Standardize venue names
+        venue_mapping = {
+            'M Chinnaswamy Stadium': 'M. Chinnaswamy Stadium',
+            'M.Chinnaswamy Stadium': 'M. Chinnaswamy Stadium',
+            'MA Chidambaram Stadium, Chepauk': 'M. A. Chidambaram Stadium',
+            'MA Chidambaram Stadium': 'M. A. Chidambaram Stadium',
+            'Feroz Shah Kotla': 'Arun Jaitley Stadium',
+            'Sardar Patel Stadium, Motera': 'Narendra Modi Stadium',
+            'Narendra Modi Stadium, Ahmedabad': 'Narendra Modi Stadium',
+            'Rajiv Gandhi International Stadium, Uppal': 'Rajiv Gandhi International Cricket Stadium',
+            'Rajiv Gandhi Intl. Cricket Stadium': 'Rajiv Gandhi International Cricket Stadium',
+            'Wankhede Stadium, Mumbai': 'Wankhede Stadium',
+            'Punjab Cricket Association Stadium, Mohali': 'Maharaja Yadavindra Singh International Cricket Stadium',
+            'Punjab Cricket Association IS Bindra Stadium, Mohali': 'Maharaja Yadavindra Singh International Cricket Stadium',
+            'Ekana Cricket Stadium': 'Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium',
+            'Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow': 'Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium',
+            'Himachal Pradesh Cricket Association Stadium, Dharamsala': 'Himachal Pradesh Cricket Association Stadium',
+            'Barsapara Cricket Stadium, Guwahati': 'Barsapara Cricket Stadium'
+        }
+        matches['venue'] = matches['venue'].replace(venue_mapping)
+        
+        active_venues = [
+            'Narendra Modi Stadium', 'M. Chinnaswamy Stadium', 'M. A. Chidambaram Stadium',
+            'Arun Jaitley Stadium', 'Rajiv Gandhi International Cricket Stadium',
+            'Sawai Mansingh Stadium', 'Eden Gardens',
+            'Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium',
+            'Wankhede Stadium', 'Maharaja Yadavindra Singh International Cricket Stadium',
+            'Himachal Pradesh Cricket Association Stadium',
+            'Shaheed Veer Narayan Singh International Stadium',
+            'Barsapara Cricket Stadium'
+        ]
         
         matches = matches[matches['team1'].isin(active_teams) & matches['team2'].isin(active_teams)]
+        matches = matches[matches['venue'].isin(active_venues)]
+        
         return matches
     except Exception as e:
         print(f"Error loading data: {e}")
